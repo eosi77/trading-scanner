@@ -97,10 +97,11 @@ def enviar_telegram(mensaje):
     url = base + TELEGRAM_TOKEN + "/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
-        "text": mensaje,
-        "parse_mode": "Markdown"
+        "text": mensaje
+
     }
-    requests.post(url, json=payload)
+   resp = requests.post(url, json=payload)
+    print("Respuesta Telegram:", resp.status_code, resp.text)
 
 if __name__ == "__main__":
     resultados = analizar_mercado()
