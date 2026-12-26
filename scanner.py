@@ -5,7 +5,7 @@ import pandas as pd
 
 WATCHLIST = [
     "SOFI", "PLTR", "INTC", "F", "BAC", "AAL", "CCL", "RKLB", "SNAP", "PFE",
-    "NIO", "LCID", "UBER", "DKNG", "MARA", "RIOT", "COIN", "HOOD", "SQ", "PYPL",
+    "NIO", "LCID", "UBER", "DKNG", "MARA", "RIOT", "COIN", "HOOD", "XYZ", "PYPL",
     "AMD", "MU", "T", "VZ", "GM", "DAL", "UAL", "WBD", "PARA", "KO"
 ]
 
@@ -103,18 +103,27 @@ def enviar_telegram(mensaje):
     resp = requests.post(url, json=payload)
     print("Respuesta Telegram:", resp.status_code, resp.text)
 
-if __name__ == "__main__":
+if _name_ == "_main_":
     resultados = analizar_mercado()
     if not resultados:
         enviar_telegram("📉 Radar de Mercado: Ninguna acción de tu lista cumplió las 5 estrategias hoy. Mejor esperar.")
     else:
-        texto = "🚀 TOP OPORTUNIDADES PARA HOY (Cuenta $1,000 USD)\n\n"
-        for item in resultados:
+        top_2 = resultados[:2]
+        respaldo = resultados[2:5]
+
+        texto = "⭐ ENFOQUE PRINCIPAL PARA HOY (Vigilar 8:30 a.m.)\n"
+        for i, item in enumerate(top_2, 1):
             texto += (
-                f"🔹 {item['ticker']} (${item['precio']})\n"
+                f"\n{i}) {item['ticker']} (${item['precio']}) — {item['puntos']} estrategia(s)\n"
                 f"   • Estrategias: {item['estrategias']}\n"
-                f"   • Plan Webull: Comprar {item['acciones']} acciones\n"
-                f"   • Take-Profit: ${item['target']} (+$20) | Stop-Loss: ${item['stop']} (-$10)\n\n"
+                f"   • Plan ($1,000 USD): Comprar {item['acciones']} acciones\n"
+                f"   • Take-Profit: ${item['target']} (+$20) | Stop-Loss: ${item['stop']} (-$10)\n"
             )
-        texto += "⏰ Recuerda esperar a las 8:45 a.m. (fin del rango de 15 min) antes de entrar."
+
+        if respaldo:
+            texto += "\n📋 OPCIONES DE RESPALDO:\n"
+            for item in respaldo:
+                texto += f"• {item['ticker']} (${item['precio']}) — {item['estrategias']} | {item['acciones']} acc.\n"
+
+        texto += "\n⏰ Espera a las 8:45 a.m. (fin del rango de 15 min) y confirma arriba de EMA 20 antes de entrar."
         enviar_telegram(texto)
