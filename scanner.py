@@ -105,15 +105,15 @@ def enviar_telegram(mensaje):
 if _name_ == "_main_":
     resultados = analizar_mercado()
     if not resultados:
-    enviar_telegram("📉 Radar de Mercado: Ninguna acción de tu lista cumplió las 5 estrategias hoy. Mejor esperar.")
+        enviar_telegram("📉 Radar de Mercado: Ninguna acción de tu lista cumplió las 5 estrategias hoy. Mejor esperar.")
     else:
-    texto = "🚀 TOP OPORTUNIDADES PARA HOY (Cuenta $1,000 USD)\n\n"
-    for item in resultados:
-    texto += (
-    f"🔹 {item['ticker']} (${item['precio']})\n"
-    f"   • Estrategias: {item['estrategias']}\n"
-    f"   • Plan Webull: Comprar {item['acciones']} acciones\n"
-    f"   • Take-Profit: ${item['target']} (+$20) | Stop-Loss: ${item['stop']} (-$10)\n\n"
-     )
-    texto += "⏰ Recuerda esperar a las 8:45 a.m. (fin del rango de 15 min) antes de entrar."
-    enviar_telegram(texto)
+        texto = "🚀 TOP OPORTUNIDADES PARA HOY (Cuenta $1,000 USD)\n\n"
+        for item in resultados:
+            texto += (
+                f"🔹 {item['ticker']} (${item['precio']})\n"
+                f"   • Estrategias: {item['estrategias']}\n"
+                f"   • Plan Webull: Comprar {item['acciones']} acciones\n"
+                f"   • Take-Profit: ${item['target']} (+$20) | Stop-Loss: ${item['stop']} (-$10)\n\n"
+            )
+        texto += "⏰ Recuerda esperar a las 8:45 a.m. (fin del rango de 15 min) antes de entrar."
+        enviar_telegram(texto)
