@@ -103,7 +103,7 @@ def enviar_telegram(mensaje):
     resp = requests.post(url, json=payload)
     print("Respuesta Telegram:", resp.status_code, resp.text)
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     resultados = analizar_mercado()
     if not resultados:
         enviar_telegram("📉 Radar de Mercado: Ninguna acción de tu lista cumplió las 5 estrategias hoy. Mejor esperar.")
