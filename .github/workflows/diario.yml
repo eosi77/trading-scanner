@@ -2,7 +2,8 @@ name: Escaneo Diario de Mercado
 
 on:
   schedule:
-    - cron: '30 13 * * 1-5'
+    - cron: '15 14 * * 1-5'
+    - cron: '46 14 * * 1-5'
   workflow_dispatch:
 
 jobs:
