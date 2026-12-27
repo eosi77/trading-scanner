@@ -263,7 +263,13 @@ if __name__ == "__main__":
     if hoy_str in FERIADOS_NYSE:
         print("Feriado oficial en NYSE/NASDAQ. Sin envío.")
         exit(0)
+    es_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    en_ventana_pre = (ahora_ny.hour == 9 and 10 <= ahora_ny.minute <= 29)
+    en_ventana_orb = (ahora_ny.hour == 9 and ahora_ny.minute >= 45) or (ahora_ny.hour == 10 and ahora_ny.minute <= 15)
 
+    if not es_manual and not (en_ventana_pre or en_ventana_orb):
+        print(f"Fuera de ventana NY ({sello_hora}) por cambio de horario estacional. Sin envío.")
+        exit(0)
     modo = "PREMARKET" if (ahora_ny.hour == 9 and ahora_ny.minute < 45) or ahora_ny.hour < 9 else "ORB"
     n1, n2 = analizar_intradia(modo)
 
