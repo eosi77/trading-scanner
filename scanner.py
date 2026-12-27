@@ -270,7 +270,7 @@ if __name__ == "__main__":
     if modo == "PREMARKET":
         if n1:
             msg = f"🌅 PRE-MARKET NIVEL 1 ({sello_hora}) — Gap & Go + 5 Traders\n"
-            for i, c in enumerate(n1[:3], 1):
+            for i, c in enumerate(n1[:5], 1):
                 aviso_earn = " ⚠️ EARNINGS" if c["earnings"] else ""
                 msg += (
                     f"\n{i}) {c['ticker']}{aviso_earn} (${c['precio']}) | Gap: +{c['gap']}% | Vol Pre: {c['vol_pre']:,}\n"
@@ -281,7 +281,7 @@ if __name__ == "__main__":
             enviar_telegram(msg)
         elif n2:
             msg = f"🟡 PRE-MARKET PLAN B ({sello_hora}) — Liquidez + Ruptura Máx. Ayer\n"
-            for i, c in enumerate(n2[:3], 1):
+            for i, c in enumerate(n2[:5], 1):
                 aviso_earn = " ⚠️ EARNINGS" if c["earnings"] else ""
                 msg += (
                     f"\n{i}) {c['ticker']}{aviso_earn} (${c['precio']}) | Máx. Ayer: ${c['max_ayer']} | Vol Pre: {c['vol_pre']:,}\n"
@@ -299,7 +299,7 @@ if __name__ == "__main__":
         if not elegidas:
             enviar_telegram(f"📉 CONFIRMACIÓN ORB ({sello_hora}) | SPY: {contexto_spy}\nNinguna acción mantiene volumen arriba de VWAP y EMA 20.")
         else:
-            top_2 = elegidas[:2]
+            top_2 = elegidas[:5]
             guardar_en_csv(sello_hora, etiqueta, contexto_spy, top_2)
             msg = f"🚀 NIVELES ORB 15 MIN — {etiqueta} ({sello_hora})\n📊 Mercado SPY: {contexto_spy}\n"
             for i, c in enumerate(top_2, 1):
