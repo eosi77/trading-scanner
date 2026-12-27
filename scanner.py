@@ -152,7 +152,7 @@ def analizar_intradia(modo):
     candidatas.sort(key=lambda x: x["score"], reverse=True)
     return candidatas
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     tz_mx = pytz.timezone("America/Mexico_City")
     ahora_mx = datetime.datetime.now(tz_mx)
     # Antes de las 8:40 AM corre modo PREMARKET; después corre modo ORB 15 min
