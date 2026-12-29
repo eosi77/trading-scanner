@@ -259,7 +259,7 @@ def vigilar(simbolos, hora_apertura: time, hora_cierre: time):
     stream.run()
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     hora_apertura, hora_cierre = verificar_calendario_ny()
 
     if not hora_apertura:
