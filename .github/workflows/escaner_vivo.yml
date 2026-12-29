@@ -1,0 +1,42 @@
+name: Escaner Momentum Vivo NY
+
+on:
+  workflow_dispatch: # Permite iniciarlo manualmente en cualquier momento
+  schedule:
+    # Turno 1: 12:45 UTC = 7:45 AM EST (invierno) / 8:45 AM EDT (verano)
+    - cron: '45 12 * * 1-5'
+    # Turno 2: 17:30 UTC = 12:30 PM EST (invierno) / 1:30 PM EDT (verano)
+    - cron: '30 17 * * 1-5'
+
+# Nunca dos escáneres a la vez: el segundo espera a que termine el primero
+concurrency:
+  group: escaner-momentum
+  cancel-in-progress: false
+
+jobs:
+  ejecutar-escaner-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v5
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: |
+          pip install --upgrade pip
+          pip install alpaca-py tzdata
+
+      - name: Ejecutar Escaner en Vivo (Horario NY)
+        env:
+          PYTHONUNBUFFERED: '1' # Muestra los mensajes al momento en el log
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python escaner_vivo.py
