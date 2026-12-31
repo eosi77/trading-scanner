@@ -1,2 +1,3 @@
 Fecha_NY,Tipo,Contexto_SPY,Ticker,Precio_Actual,Entrada_ORB,Take_Profit,Stop_Loss,Acciones,RVOL,VWAP,EMA20,Earnings
 30/12 10:03 NY,NIVEL 1,BAJISTA ($735.89 < VWAP $736.27) ⚠️ Precaución,DAL,85.14,85.49,86.45,85.01,3,1.56,85.02,84.63,NO
+31/12 10:03 NY,NIVEL 1,ALCISTA ($727.11 >= VWAP $726.63),COIN,97.47,98.73,100.73,97.73,3,1.7,97.35,96.95,NO
